@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Spend — Expense Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Not Inter. A human/editorial combination -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="page">
+      <!-- =================================
+         HEADER
+    ================================== -->
+
+      <header class="topbar">
+        <a href="#" class="logo">
+          <span class="logo-mark">S</span>
+          <span>Spend</span>
+        </a>
+
+        <div class="header-right">
+          <span class="current-date" id="currentDate"> Today </span>
+
+          <button class="add-button" id="openModalBtn">
+            <span>+</span>
+            Add expense
+          </button>
+        </div>
+      </header>
+
+      <!-- =================================
+         INTRO
+    ================================== -->
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow">PERSONAL FINANCES</p>
+
+          <h1>
+            Where did your<br />
+            money go?
+          </h1>
+        </div>
+
+        <p class="intro-copy">
+          A simple record of what you've spent, organised by date and category.
+        </p>
+      </section>
+
+      <!-- =================================
+         OVERVIEW
+    ================================== -->
+
+      <section class="overview">
+        <div class="balance-block">
+          <p class="section-label">TOTAL SPENT</p>
+
+          <strong id="totalSpent"> ₹0 </strong>
+
+          <p class="balance-note">Across all recorded expenses</p>
+        </div>
+
+        <div class="small-stat">
+          <span>This month</span>
+
+          <strong id="monthlySpent"> ₹0 </strong>
+        </div>
+
+        <div class="small-stat">
+          <span>Transactions</span>
+
+          <strong id="totalEntries"> 0 </strong>
+        </div>
+      </section>
+
+      <!-- =================================
+         MAIN CONTENT
+    ================================== -->
+
+      <main class="content-grid">
+        <!-- LEFT / EXPENSES -->
+
+        <section class="expenses-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">TRANSACTIONS</p>
+              <h2>Recent expenses</h2>
+            </div>
+
+            <span class="result-count" id="resultCount"> 0 entries </span>
+          </div>
+
+          <!-- FILTERS -->
+
+          <div class="filters">
+            <label class="search">
+              <span class="search-symbol">/</span>
+
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Search expenses"
+                autocomplete="off"
+              />
+            </label>
+
+            <label class="filter-select">
+              <span>Category</span>
+
+              <select id="categoryFilter">
+                <option value="all">All</option>
+
+                <option value="Food">Food</option>
+
+                <option value="Transport">Transport</option>
+
+                <option value="Shopping">Shopping</option>
+
+                <option value="Bills">Bills</option>
+
+                <option value="Entertainment">Entertainment</option>
+
+                <option value="Health">Health</option>
+
+                <option value="Education">Education</option>
+
+                <option value="Other">Other</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- EXPENSE LIST -->
+
+          <div class="expense-list" id="expenseList"></div>
+
+          <!-- EMPTY -->
+
+          <div class="empty-state" id="emptyState">
+            <div class="empty-line"></div>
+
+            <h3>No expenses here.</h3>
+
+            <p>Nothing matches your current search.</p>
+
+            <button id="emptyAddBtn" class="text-button">
+              Add an expense →
+            </button>
+          </div>
+        </section>
+
+        <!-- RIGHT / CATEGORIES -->
+
+        <aside class="categories-section">
+          <div class="section-heading side-heading">
+            <div>
+              <p class="eyebrow">BREAKDOWN</p>
+              <h2>By category</h2>
+            </div>
+          </div>
+
+          <div class="category-list" id="categoryList"></div>
+
+          <div class="category-note">
+            <span class="note-mark">i</span>
+
+            <p>Categories are based on the expenses you've recorded so far.</p>
+          </div>
+        </aside>
+      </main>
+
+      <!-- =================================
+         MODAL
+    ================================== -->
+
+      <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+        <div
+          class="modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modalTitle"
+        >
+          <div class="modal-top">
+            <div>
+              <p class="eyebrow">TRANSACTION</p>
+
+              <h2 id="modalTitle">Add expense</h2>
+            </div>
+
+            <button class="close-button" id="closeModalBtn" aria-label="Close">
+              ×
+            </button>
+          </div>
+
+          <form id="expenseForm">
+            <!-- NAME -->
+
+            <div class="field">
+              <label for="expenseName"> What did you spend on? </label>
+
+              <input
+                id="expenseName"
+                type="text"
+                placeholder="e.g. Lunch with friends"
+                required
+              />
+            </div>
+
+            <!-- AMOUNT -->
+
+            <div class="field">
+              <label for="expenseAmount"> Amount </label>
+
+              <div class="money-input">
+                <span>₹</span>
+
+                <input
+                  id="expenseAmount"
+                  type="number"
+                  min="1"
+                  step="0.01"
+                  placeholder="0"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- CATEGORY + DATE -->
+
+            <div class="field-row">
+              <div class="field">
+                <label for="expenseCategory"> Category </label>
+
+                <select id="expenseCategory">
+                  <option value="Food">Food</option>
+
+                  <option value="Transport">Transport</option>
+
+                  <option value="Shopping">Shopping</option>
+
+                  <option value="Bills">Bills</option>
+
+                  <option value="Entertainment">Entertainment</option>
+
+                  <option value="Health">Health</option>
+
+                  <option value="Education">Education</option>
+
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="expenseDate"> Date </label>
+
+                <input id="expenseDate" type="date" required />
+              </div>
+            </div>
+
+            <!-- ACTIONS -->
+
+            <div class="form-actions">
+              <button type="button" class="secondary-button" id="cancelBtn">
+                Cancel
+              </button>
+
+              <button type="submit" class="primary-button">Save expense</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
